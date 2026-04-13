@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e0, #cde7ff);
+  overflow: hidden;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+h1 { color: #ff6b9d; }
+
+p {
+  max-width: 500px;
+  color: #444;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff6b9d;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* BALON */
+.balloon {
+  width: 60px;
+  height: 80px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -100px;
+  cursor: pointer;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+/* FOTO */
+img {
+  width: 200px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+/* PESAN */
+.message-box {
+  max-height: 300px;
+  overflow-y: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* FADE */
+.fade { animation: fadeIn 1.5s ease; }
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <h1>🎁 Hai M. Alfareldo Boyke</h1>
+  <p>Ada sesuatu buat kamu...</p>
+  <p><i>Clue: jangan buru-buru yaa 👀</i></p>
+  <button onclick="nextScreen(2)">Tap pelan 💖</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h1>Hmm masih kurang 🤔</h1>
+  <p>Clue: sekali lagi aja...</p>
+  <button onclick="nextScreen(3)">Tap lagi 💌</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <h1>🎈 Pecahin balonnya dulu!</h1>
+  <p>Klik 5 balon yaa 😆</p>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+  <h1 class="fade">🎉 Happy Birthday 🎉</h1>
+  <h2 class="fade">M. Alfareldo Boyke 💖</h2>
+
+  <!-- GANTI FOTO DI SINI -->
+  <img src="fotoo.jpg">
+
+  <div class="message-box fade">
+    <p>
+Adekk, selamat ulang tahun ya 🎂<br><br>
+
+Hari ni genap 21 tahun eaakk… angka yang nggak kecil lagi adekk, sekoga di umur yang sekarang, anda makin kuat, makin dewasa, dan makin ngerti arah yang anda mau jalanin ke depan<br><br>
+
+saa mau bilang sesuatu... saa sayang banget sama andaaa 💖 terima kasih ya karena selalu ada buat saya<br><br>
+
+banyak momen yang kita lewatin bareng, dan itu semua berarti banget buat saya 🥺<br><br>
+
+semoga semua yang anda impikan pelan-pelan tercapai, dan kalau lagi capek… inget ya, saya selalu ada 💞<br><br>
+
+sekali lagi, selamat ulang tahun ya adekk 🎉  
+semoga yang terbaik selalu datang ke hidup anda 💖
+    </p>
+  </div>
+
+  <button onclick="alert('Aku selalu ada buat kamu 💖')">Klik terakhir 💌</button>
+</div>
+
+<script>
+let current = 1;
+let popped = 0;
+
+function nextScreen(n) {
+  document.getElementById("screen" + current).classList.remove("active");
+  document.getElementById("screen" + n).classList.add("active");
+  current = n;
+
+  document.getElementById("music").play();
+
+  if (n === 3) startBalloons();
+}
+
+function startBalloons() {
+  for (let i = 0; i < 10; i++) createBalloon();
+}
+
+function createBalloon() {
+  let b = document.createElement("div");
+  b.className = "balloon";
+
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.background = randomColor();
+
+  b.onclick = function() {
+    b.remove();
+    popped++;
+    if (popped >= 5) nextScreen(4);
+  };
+
+  document.body.appendChild(b);
+}
+
+function randomColor() {
+  let colors = ["#ff6b9d", "#ffd93d", "#6bcBef", "#b28dff"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
